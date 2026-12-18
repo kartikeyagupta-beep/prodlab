@@ -17,7 +17,7 @@ body { @apply bg-paper text-graphite font-sans antialiased; font-feature-setting
   .eyebrow { @apply font-mono text-[12px] uppercase tracking-[.14em] text-graphite-mute; }
   .display { @apply font-semibold lowercase tracking-[-0.045em] leading-[.95]; }
   .h2 { @apply text-[clamp(2rem,4.6vw,3.6rem)] font-semibold lowercase leading-[1] tracking-[-0.04em]; }
-  .card { @apply rounded-[22px] border border-graphite-line bg-paper-raised; }
+  .card { @apply min-w-0 rounded-[22px] border border-graphite-line bg-paper-raised; }
   .chip { @apply inline-flex items-center gap-1.5 rounded-full border border-graphite-line bg-paper-raised px-3 py-1 text-[13px] font-medium text-graphite-soft; }
   .prose-lab p { @apply mb-3 leading-relaxed text-graphite-soft; }
 }
@@ -26,6 +26,7 @@ body { @apply bg-paper text-graphite font-sans antialiased; font-feature-setting
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .marquee { display: flex; width: max-content; animation: marquee 38s linear infinite; }
 .marquee:hover { animation-play-state: paused; }
+.marquee-rev { animation-direction: reverse; animation-duration: 52s; }
 
 /* Sections rise in as they scroll into view. */
 .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
@@ -42,4 +43,14 @@ body { @apply bg-paper text-graphite font-sans antialiased; font-feature-setting
   .marquee, .floaty, .dot { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
   html { scroll-behavior: auto; }
+}
+
+/* Print: only the document being printed (CV, portfolio). */
+@media print {
+  @page { margin: 14mm; }
+  body { background: #fff !important; }
+  header, footer, .no-print { display: none !important; }
+  .print-sheet { box-shadow: none !important; border: none !important; padding: 0 !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  a { color: inherit; text-decoration: none; }
 }

@@ -14,7 +14,7 @@ for (const r of ROUNDS) {
   ok(r.dimensions.length >= 4 && r.followUps.length >= 3, `${r.id} rubric and follow-ups`);
   ok(new Set(r.dimensions.map((d) => d.id)).size === r.dimensions.length, `${r.id} unique dimension ids`);
 }
-ok(questionsFor('metrics').every((q) => CASES.some((c) => c.slug === q.caseSlug)), 'questions map to cases');
+ok(questionsFor('metrics').filter((q) => q.caseSlug).every((q) => CASES.some((c) => c.slug === q.caseSlug)), 'case questions map to cases');
 
 eq(normaliseScore(3), 3, '0-4 stays');
 eq(normaliseScore(8), 3, '0-10 scales');

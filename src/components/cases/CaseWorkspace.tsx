@@ -69,7 +69,10 @@ export function CaseWorkspace({ c }: { c: Case }) {
       <div className="rounded-[22px] bg-graphite p-6 text-paper">
         <p className="font-semibold">Now defend it out loud</p>
         <p className="mt-1.5 text-[15px] text-paper/70">The interviewer asks this case and follows up on your weakest point.</p>
-        <Link href={`/interview?round=${c.type}&q=${c.slug}`} className="btn-lab mt-5"><Mic className="h-4 w-4" />Interview me on this case</Link>
+        <div className="mt-5 flex flex-wrap gap-3">
+          <Link href={`/interview?round=${c.type}&q=${c.slug}`} className="btn-lab"><Mic className="h-4 w-4" />Interview me on this case</Link>
+          {(c.type === 'product-sense' || c.type === 'ai') && <Link href={`/studio?case=${c.slug}`} className="btn border border-paper/30 text-paper hover:bg-paper/10">Wireframe your solution</Link>}
+        </div>
       </div>
     </div>
   );

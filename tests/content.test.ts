@@ -27,7 +27,7 @@ for (const p of PATHS) {
 ok(new Set(PATHS.flatMap((p) => p.items)).size === RESOURCES.length, 'every resource sits in exactly one path');
 
 // Cases: 30, unique slugs, every type present, illustrative numbers labelled.
-ok(CASES.length === 30, `expected 30 cases, got ${CASES.length}`);
+ok(CASES.length >= 42, `expected 42+ cases, got ${CASES.length}`);
 ok(new Set(CASES.map((c) => c.slug)).size === CASES.length, 'duplicate case slug');
 for (const t of CASE_TYPES) ok(CASES.filter((c) => c.type === t.id).length >= 4, `type ${t.id} needs 4+ cases`);
 for (const c of CASES) {

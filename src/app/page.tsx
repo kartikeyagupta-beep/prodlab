@@ -5,6 +5,11 @@ import { RoundTabs } from '@/components/home/RoundTabs';
 import { RESOURCES, PATHS, resourceById } from '@/content/library';
 import { CASES, typeLabel } from '@/content/cases';
 import { ROUNDS, questionsFor } from '@/lib/interview/rounds';
+import { QUESTIONS, REPORTED_COUNT } from '@/content/questions';
+import { CONCEPTS } from '@/content/concepts';
+import { TEARDOWNS } from '@/content/teardowns';
+import { ROLES } from '@/content/roles';
+import { Phone, Face } from '@/components/teardowns/Phone';
 import { pageMeta } from '@/lib/seo';
 
 export const metadata = pageMeta({
@@ -12,6 +17,8 @@ export const metadata = pageMeta({
   description: 'Learn product management from the best free lectures and essays, solve product cases set at Indian startups, and practise PM interviews with an AI interviewer.',
   path: '/'
 });
+
+const COMPANIES = ['Swiggy', 'Zomato', 'Blinkit', 'Zepto', 'Snabbit', 'Scapia', 'Sprinklr', 'Urban Company', 'Flipkart', 'Myntra', 'Meesho', 'CRED', 'PhonePe', 'Paytm', 'Razorpay', 'Groww', 'Zerodha', 'Nykaa', 'Rapido', 'Zoho', 'Freshworks', 'MakeMyTrip', 'PolicyBazaar', 'Porter', 'Lenskart', 'Practo', 'Cars24', 'Licious', 'PhysicsWallah', 'Unacademy', 'Apna', 'Khatabook', 'BookMyShow'];
 
 const SOURCES = ['Y Combinator', 'Stanford Online', 'Marty Cagan', 'Ken Norton', 'Ben Horowitz', 'Paul Graham', 'Andrej Karpathy', 'Andrew Ng', 'Lenny Rachitsky', 'First Round Review', 'Elad Gil'];
 
@@ -43,7 +50,6 @@ export default function Home() {
     return { title: r.title, source: r.source.split(',')[0], done: i < 2 };
   });
   const sample = CASES.find((c) => c.slug === 'swiggy-solo-diners')!;
-  const videos = RESOURCES.filter((r) => r.kind === 'video').length;
   const tabs = ROUNDS.map((r) => ({
     id: r.id,
     label: r.label,
@@ -63,7 +69,7 @@ export default function Home() {
             product <ChipNote />management, learned <ChipChart />by doing <ChipPhone />it
           </h1>
           <p className="reveal reveal-d1 mx-auto mt-7 max-w-xl text-[clamp(1.05rem,1.6vw,1.25rem)] leading-relaxed text-graphite-soft">
-            The best free lectures in one place, product cases set at Indian startups, and an interviewer that pushes back like a real one.
+            Learn the ideas, practise on real Indian startups, build prototypes and AI features, and walk into interviews with a portfolio. One place, free to start.
           </p>
           <div className="reveal reveal-d2 mt-9 flex flex-wrap justify-center gap-3">
             <Link href="/learn" className="btn-primary px-7 py-3.5 text-base">Start free</Link>
@@ -87,6 +93,20 @@ export default function Home() {
           <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-paper-raised" />
           <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-paper-raised" />
         </div>
+        <div className="relative border-b border-graphite-line bg-paper py-4" aria-label="Companies in our cases and questions">
+          <div className="marquee marquee-rev">
+            {[0, 1].map((copy) => (
+              <div key={copy} className="flex shrink-0 items-center" aria-hidden={copy === 1}>
+                <span className="px-6 font-mono text-[12px] uppercase tracking-[.14em] text-graphite-mute">Practise on</span>
+                {COMPANIES.map((s) => (
+                  <span key={s} className="whitespace-nowrap px-5 text-[18px] font-semibold tracking-tight text-graphite/80">{s}</span>
+                ))}
+              </div>
+            ))}
+          </div>
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-paper" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-paper" />
+        </div>
       </section>
 
       <div id="how">
@@ -94,16 +114,16 @@ export default function Home() {
           eyebrow="01 Learn"
           title="the good stuff, minus the noise"
           body="Thousands of PM videos exist. Most repeat each other. We picked the lectures and essays that working product people point to, and put them in paths with one exercise after each."
-          points={[`${PATHS.length} learning paths, ${RESOURCES.length} hand-picked lessons`, 'Our own summary of why each one matters', 'A small task after every lesson, so it sticks']}
-          cta={{ href: '/learn', label: 'Browse the paths' }}
+          points={[`${PATHS.length} learning paths, ${RESOURCES.length} hand-picked lessons`, `${CONCEPTS.length} concepts, each with a tool you can play with`, `${TEARDOWNS.length} screen-by-screen teardowns of apps you use`]}
+          cta={{ href: '/concepts', label: 'Start with the concepts' }}
           art={<LearnMock title={path.title} items={pathItems} />}
         />
         <Split
           flip
           eyebrow="02 Solve"
           title="cases from startups you actually use"
-          body="Swiggy, CRED, Meesho, Zerodha, Blinkit and more. Public facts only, and any number we made up says so. Hints open one at a time so you do the thinking."
-          points={[`${CASES.length} cases across ${new Set(CASES.map((c) => c.type)).size} round types`, 'Clarifying questions, a worked approach and common traps', 'Follow-up questions an interviewer would ask next']}
+          body="Swiggy, Zepto, Snabbit, Scapia, CRED, Flipkart and more. Public facts only, and any number we made up says so. Hints open one at a time so you do the thinking."
+          points={[`${CASES.length} cases at ${new Set(CASES.map((c) => c.company)).size} companies, from Snabbit to Sprinklr`, `${REPORTED_COUNT} interview questions candidates reported, each with its source`, 'Worked approaches, common traps and likely follow-ups']}
           cta={{ href: '/cases', label: 'Open the case library' }}
           art={<CaseMock company={sample.company} type={typeLabel(sample.type)} prompt={sample.prompt} clarify={sample.clarify.slice(0, 3)} />}
         />
@@ -125,8 +145,8 @@ export default function Home() {
             {[
               ['\u20B90', 'to start, with no card'],
               [String(CASES.length), 'cases at Indian startups'],
-              [String(videos), 'free video lessons'],
-              [String(ROUNDS.length), 'mock interview rounds']
+              [String(QUESTIONS.length), 'interview questions'],
+              [String(ROLES.length), 'role guides with CV help']
             ].map(([n, l], i) => (
               <div key={l} className={`reveal reveal-d${(i % 3) + 1} bg-graphite p-7`}>
                 <p className="text-[clamp(2.6rem,5vw,4rem)] font-semibold tracking-[-0.04em] text-lab-bright">{n}</p>
@@ -146,15 +166,27 @@ export default function Home() {
         <div className="reveal reveal-d2 mt-10"><RoundTabs rounds={tabs} /></div>
       </section>
 
+      {/* Teardown teaser */}
+      <section className="wrap grid items-center gap-12 py-20 md:grid-cols-2 md:py-28">
+        <div className="reveal order-2 md:order-1"><Phone blocks={TEARDOWNS[0].panels[2].screen} /></div>
+        <div className="order-1 md:order-2">
+          <p className="eyebrow reveal">Teardowns</p>
+          <h2 className="h2 reveal reveal-d1 mt-4">see the psychology behind every screen</h2>
+          <div className="reveal reveal-d2 mt-6 flex items-start gap-3"><Face hue={150} /><p className="rounded-[20px] rounded-tl-md bg-paper-raised px-5 py-4 text-[16px] italic leading-relaxed shadow-sm">&ldquo;{TEARDOWNS[0].panels[2].thought}&rdquo;</p></div>
+          <div className="reveal reveal-d2 mt-4 rounded-[22px] border-l-4 border-signal bg-signal-wash p-5"><p className="text-[13px] font-semibold uppercase tracking-wide text-signal">{TEARDOWNS[0].panels[2].principle}</p><p className="mt-2 text-[15px] leading-relaxed">{TEARDOWNS[0].panels[2].explain}</p></div>
+          <Link href="/teardowns" className="reveal reveal-d3 group mt-8 inline-flex items-center gap-2 text-[15px] font-semibold">Read the teardowns<ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></Link>
+        </div>
+      </section>
+
       {/* Coming next */}
       <section id="next" className="bg-paper-sunk">
         <div className="wrap py-20 md:py-28">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-2xl">
-              <p className="eyebrow reveal">04 Build, test, show</p>
+              <p className="eyebrow reveal">04 Build and show</p>
               <h2 className="h2 reveal reveal-d1 mt-4">a portfolio that proves you can do the job</h2>
             </div>
-            <p className="reveal reveal-d2 max-w-sm text-[15px] leading-relaxed text-graphite-mute">Interviewers trust work they can see. These are the next things we are building.</p>
+            <div className="reveal reveal-d2 max-w-sm"><p className="text-[15px] leading-relaxed text-graphite-mute">Interviewers trust work they can see. Build it here, then put it on one page with your CV.</p><div className="mt-4 flex flex-wrap gap-2"><Link href="/ai-lab" className="btn-ghost py-2 text-[14px]">AI lab</Link><Link href="/cv" className="btn-ghost py-2 text-[14px]">CV builder</Link><Link href="/roles" className="btn-ghost py-2 text-[14px]">Role guides</Link></div></div>
           </div>
           <div className="mt-12"><NextMock /></div>
         </div>
@@ -163,7 +195,7 @@ export default function Home() {
       {/* Feature labels */}
       <section className="wrap py-16">
         <div className="flex flex-wrap justify-center gap-2.5">
-          {['Hints, not answers', 'No sign-up to start', 'Answer by voice', 'Made-up numbers labelled', 'Cases at Indian startups', 'Free library', 'Rubric-based scores', 'Works on any phone'].map((t, i) => (
+          {['Hints, not answers', 'No sign-up to start', 'Answer by voice', 'Reported questions with sources', 'Clickable prototypes', 'AI feature testing', 'CV bullet checker', 'Made-up numbers labelled', 'Works on any phone'].map((t, i) => (
             <span key={t} className={`chip reveal reveal-d${(i % 3) + 1} !px-4 !py-2 !text-[14px]`}>{t}</span>
           ))}
         </div>

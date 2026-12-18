@@ -672,6 +672,247 @@ export const CASES: Case[] = [
     strong: ['Keeps the seller in control', 'Measures returns, not just speed'],
     traps: ['Auto-publishing AI listings'],
     followUps: ['Sellers accept every suggestion without reading. Is that a problem?']
+  },
+  /* ---------------- More Indian companies ---------------- */
+  {
+    slug: 'snabbit-repeat-bookings',
+    title: 'Turn a one-off emergency booking into a weekly habit',
+    company: 'Snabbit',
+    type: 'product-sense',
+    level: 'Core',
+    minutes: 30,
+    prompt: 'Many households book Snabbit when their regular help does not turn up. Design how Snabbit becomes their planned, weekly choice instead.',
+    context: ['Snabbit sends trained, background-verified house help experts for cleaning, dishwashing and laundry, arriving in about 10 minutes and charged by the hour.', 'Bookings can be instant or scheduled.'],
+    clarify: ['Is the goal retention, or more hours per household?', 'Can the same expert be requested again?', 'Do experts want fixed weekly slots?'],
+    approach: [
+      { step: 'Two users', detail: 'The household wants reliability and the same trusted person; the expert wants steady, predictable hours close to home.' },
+      { step: 'Moment of truth', detail: 'The first booking happens in a crisis. The best moment to offer a plan is right after a good visit.' },
+      { step: 'Ideas', detail: 'Rebook the same expert in one tap after a five-star visit; weekly slots at a lower hourly rate; a backup promise if the regular expert is unavailable.' },
+      { step: 'Choose', detail: 'Post-visit rebook with the same expert: cheap, and it builds the trust that plans need.' },
+      { step: 'Measure', detail: 'Share of households with a scheduled booking within 14 days of first use; guardrail: instant-booking arrival time.' }
+    ],
+    strong: ['Designs for both the household and the expert', 'Finds the right moment to ask', 'Protects the 10-minute promise while adding plans'],
+    traps: ['Discounts with no reason to come back', 'Forgetting supply: weekly plans lock expert hours'],
+    followUps: ['Plans grow and instant arrival times slip. What now?']
+  },
+  {
+    slug: 'snabbit-arrival-metric',
+    title: 'Define success for a 10-minute home services promise',
+    company: 'Snabbit',
+    type: 'metrics',
+    level: 'Core',
+    minutes: 25,
+    prompt: 'Snabbit promises an expert in about 10 minutes. What should its north star be, and which numbers keep the promise honest?',
+    context: ['Snabbit is an on-demand house help app charging by the hour, with experts arriving in about 10 minutes depending on availability and location.'],
+    clarify: ['Is the business limited more by demand or by expert supply?', 'Are experts paid per hour worked?'],
+    approach: [
+      { step: 'Value', detail: 'Value is a chore done well, quickly, by someone trusted. Speed alone is not value.' },
+      { step: 'North star', detail: 'Hours of completed, well-rated service per week.' },
+      { step: 'Inputs', detail: 'Share of bookings with arrival under 10 minutes, fill rate, rating, repeat households, expert utilisation.' },
+      { step: 'Guardrails', detail: 'Expert earnings per hour and churn; cancellations; safety incidents.' }
+    ],
+    strong: ['Treats expert earnings as a guardrail, not an afterthought', 'Measures the promise as a share, not an average'],
+    traps: ['Choosing downloads or bookings created'],
+    followUps: ['Utilisation is high but experts are leaving. What is happening?']
+  },
+  {
+    slug: 'scapia-rewards-economics',
+    title: 'Can a travel card give generous rewards and still make money?',
+    company: 'Scapia',
+    type: 'strategy',
+    level: 'Stretch',
+    minutes: 35,
+    prompt: 'Scapia offers a lifetime-free travel credit card with its partner bank and rewards users who book travel in its app. How does a model like this make money, and what would you watch?',
+    context: ['Scapia is an Indian travel fintech offering a lifetime-free co-branded credit card issued with Federal Bank, plus a travel booking app.', 'Rewards are earned as Scapia Coins and redeemed for travel in the app.'],
+    clarify: ['How is revenue shared with the bank? (Assume a split; say so.)', 'What share of users book travel in the app?'],
+    approach: [
+      { step: 'Revenue lines', detail: 'Card spend fees (interchange), interest from users who revolve, and margin on travel booked in the app.' },
+      { step: 'Costs', detail: 'Rewards, no forex markup, lounge access, acquisition, fraud and credit losses.' },
+      { step: 'The loop', detail: 'Rewards pull bookings into the app, where booking margin helps pay for the rewards.' },
+      { step: 'Watch', detail: 'Rewards cost as a share of spend, share of coins redeemed in-app, credit losses, and travel booking margin.' },
+      { step: 'Recommend', detail: 'Name the one number that breaks the model first, and the lever you would pull.' }
+    ],
+    strong: ['Separates partner bank and fintech economics', 'States assumptions instead of inventing facts'],
+    traps: ['Treating interest income as the main plan', 'Ignoring credit risk'],
+    numbers: [{ label: 'Rewards cost as share of spend', value: '1.5% (illustrative)' }, { label: 'Interchange share kept', value: '1.0% (illustrative)' }],
+    followUps: ['Users earn coins but never book in the app. What do you do?']
+  },
+  {
+    slug: 'scapia-first-trip',
+    title: 'Get a new cardholder to book their first trip in the app',
+    company: 'Scapia',
+    type: 'product-sense',
+    level: 'Starter',
+    minutes: 25,
+    prompt: 'New Scapia cardholders use the card for spending but have not booked travel in the app yet. Design the experience that gets them to a first booking.',
+    context: ['Scapia combines a travel credit card with a booking app for flights, hotels and more, where rewards are redeemed.'],
+    clarify: ['How long after getting the card do users usually travel?', 'Are coins already enough for a meaningful discount?'],
+    approach: [
+      { step: 'Why they hold back', detail: 'Habit (they book elsewhere), doubt about price, not knowing what their coins are worth.' },
+      { step: 'Ideas', detail: 'Show coins in rupees on every fare; price match message; a reminder before long weekends; first-booking support.' },
+      { step: 'Choose', detail: 'Coins shown as rupees off the fare: it answers "is this cheaper?" at the moment of choice.' },
+      { step: 'Measure', detail: 'Share of new cardholders who book within 60 days.' }
+    ],
+    strong: ['Starts from the habit they already have'],
+    traps: ['A generic referral programme'],
+    followUps: ['Fares in the app are sometimes higher. Now what?']
+  },
+  {
+    slug: 'sprinklr-ai-agent',
+    title: 'Roll out an AI agent inside enterprise customer service software',
+    company: 'Sprinklr',
+    type: 'ai',
+    level: 'Stretch',
+    minutes: 30,
+    prompt: 'Sprinklr sells customer experience software to large companies. Design how its enterprise customers would roll out an AI agent that answers their customers.',
+    context: ['Sprinklr sells customer experience software to large enterprises, covering customer service, social media and marketing.'],
+    clarify: ['Who buys: the head of customer service or IT?', 'Which channels: chat, email, social, voice?', 'Which industries are most regulated?'],
+    approach: [
+      { step: 'Buyer fears', detail: 'Wrong answers in public, brand damage, data leaks, and losing control of tone.' },
+      { step: 'Design', detail: 'Start in assist mode (AI drafts, agent sends), then auto-reply only for intents with high measured accuracy.' },
+      { step: 'Controls', detail: 'Approved knowledge sources only, topics the AI must never answer, easy handoff, full audit log.' },
+      { step: 'Measure', detail: 'Resolution rate, customer satisfaction against human baseline, wrong-answer rate, cost per conversation.' }
+    ],
+    strong: ['Phased rollout tied to measured accuracy', 'Designs for the buyer\u2019s risk, not just the end user'],
+    traps: ['Full automation on day one'],
+    followUps: ['A customer wants the AI to issue refunds. What do you say?']
+  },
+  {
+    slug: 'myntra-size-returns',
+    title: 'Reduce returns caused by wrong size',
+    company: 'Myntra',
+    type: 'root-cause',
+    level: 'Core',
+    minutes: 25,
+    prompt: 'Size-related returns on a fashion app rose in one category. Diagnose and propose fixes.',
+    context: ['Myntra is a fashion e-commerce platform in India and part of the Flipkart group.'],
+    clarify: ['Which category and which brands?', 'New or returning buyers?', 'Did size charts or brands change?'],
+    approach: [
+      { step: 'Locate', detail: 'Split returns by brand, size, new vs repeat buyer, and whether the size chart was opened.' },
+      { step: 'Causes', detail: 'Brand sizing inconsistent, missing measurements, a new brand onboarded, misleading photos.' },
+      { step: 'Fix', detail: 'Brand-specific fit notes from past returns, "most buyers chose one size up", better size charts.' },
+      { step: 'Measure', detail: 'Size-return rate by brand; guardrail: conversion.' }
+    ],
+    strong: ['Splits by brand before fixing the whole category'],
+    traps: ['Proposing stricter return rules first'],
+    followUps: ['A fix lowers returns but conversion drops. Keep it?']
+  },
+  {
+    slug: 'flipkart-big-sale',
+    title: 'Plan the product side of a big festive sale',
+    company: 'Flipkart',
+    type: 'prioritisation',
+    level: 'Core',
+    minutes: 25,
+    prompt: 'You own the shopping experience for a festive sale on a large e-commerce app. With six weeks to go, what do you prioritise?',
+    context: ['Flipkart is one of India\u2019s largest e-commerce platforms and runs large festive sales.'],
+    clarify: ['What was the biggest problem last year?', 'Which goal: sales, new buyers, or margin?'],
+    approach: [
+      { step: 'Risks first', detail: 'Reliability at peak, payment success, stock accuracy. A crash costs more than any feature adds.' },
+      { step: 'Then conversion', detail: 'Wishlist price alerts, clear deal timers, easy EMI and bank offers at checkout.' },
+      { step: 'Cut', detail: 'Anything that cannot be load tested in time.' }
+    ],
+    strong: ['Puts reliability before features'],
+    traps: ['Launching untested features at peak'],
+    followUps: ['Two days before the sale a key feature fails load testing. Decide.']
+  },
+  {
+    slug: 'makemytrip-price-trust',
+    title: 'Users think hotel prices change when they come back',
+    company: 'MakeMyTrip',
+    type: 'product-sense',
+    level: 'Core',
+    minutes: 25,
+    prompt: 'Users of a travel booking app complain that prices seem to change when they return. Design a better experience.',
+    context: ['MakeMyTrip is an Indian online travel company for flights, hotels and holidays.'],
+    clarify: ['Do prices actually change (supply), or is it perception?', 'Which product: flights or hotels?'],
+    approach: [
+      { step: 'Truth first', detail: 'Prices change because seats and rooms sell. The trust problem is surprise, not change.' },
+      { step: 'Ideas', detail: 'Show price history; price lock for a small fee; alerts when price drops; explain why a price changed.' },
+      { step: 'Choose and measure', detail: 'Price alerts plus a clear "price changed because" note; measure return-to-book rate and complaints.' }
+    ],
+    strong: ['Separates real changes from perception'],
+    traps: ['Promising prices will never change'],
+    followUps: ['Would you charge for price lock? How much?']
+  },
+  {
+    slug: 'zoho-smb-onboarding',
+    title: 'Help a small business get value from business software in week one',
+    company: 'Zoho',
+    type: 'product-sense',
+    level: 'Core',
+    minutes: 25,
+    prompt: 'A small business signs up for a suite of business apps. Design their first week so they stick around.',
+    context: ['Zoho is an Indian company that makes a large suite of business software, including CRM, mail and accounting apps.'],
+    clarify: ['Which app did they sign up for first?', 'Who sets it up: the owner or an employee?'],
+    approach: [
+      { step: 'Job', detail: 'Owner wants one problem solved now (send invoices, track leads), not a suite tour.' },
+      { step: 'Activation', detail: 'Define the first value moment per app, e.g. first invoice paid.' },
+      { step: 'Ideas', detail: 'Import existing data in one step, templates by industry, WhatsApp-style reminders, a human setup call for larger accounts.' },
+      { step: 'Measure', detail: 'Share reaching the value moment within 7 days; week 4 retention.' }
+    ],
+    strong: ['Defines activation per app'],
+    traps: ['Showing every app on day one'],
+    followUps: ['When would you suggest a second app?']
+  },
+  {
+    slug: 'freshworks-pricing-tiers',
+    title: 'Design pricing tiers for help desk software',
+    company: 'Freshworks',
+    type: 'strategy',
+    level: 'Core',
+    minutes: 25,
+    prompt: 'Design the pricing tiers for a customer support help desk product sold to businesses of all sizes.',
+    context: ['Freshworks, founded in Chennai, sells business software including the Freshdesk customer support product.'],
+    clarify: ['Per agent pricing or usage based?', 'Is there a free tier today?'],
+    approach: [
+      { step: 'Segments', detail: 'Tiny teams, growing companies, large enterprises: different needs and willingness to pay.' },
+      { step: 'Value metric', detail: 'Per agent is simple; AI features may need usage-based add-ons.' },
+      { step: 'Tiers', detail: 'Free for tiny teams, growth tier with automation, enterprise with security and controls.' },
+      { step: 'Check', detail: 'Upgrade triggers should be natural moments of growth.' }
+    ],
+    strong: ['Picks a value metric and explains it'],
+    traps: ['Copying a competitor\u2019s tiers'],
+    followUps: ['How would you price an AI agent that replaces some human agents?']
+  },
+  {
+    slug: 'policybazaar-claims-trust',
+    title: 'Make buying health insurance online feel safe',
+    company: 'PolicyBazaar',
+    type: 'product-sense',
+    level: 'Stretch',
+    minutes: 30,
+    prompt: 'People hesitate to buy health insurance online because they fear claims will be rejected. Design a better experience.',
+    context: ['PolicyBazaar is an Indian platform to compare and buy insurance online.'],
+    clarify: ['First-time buyer or renewal?', 'Can we show insurer claim data?'],
+    approach: [
+      { step: 'Fear', detail: 'Hidden exclusions, waiting periods, claim rejection.' },
+      { step: 'Ideas', detail: 'Plain-language exclusions, a "what is not covered" summary, claim settlement data shown neutrally, claim support promise.' },
+      { step: 'Measure', detail: 'Purchase conversion and, later, claim satisfaction; guardrail: mis-selling complaints.' }
+    ],
+    strong: ['Treats honesty as the conversion lever', 'Watches for mis-selling'],
+    traps: ['Pushing the cheapest plan'],
+    followUps: ['An insurer pays more commission. How do you keep rankings fair?']
+  },
+  {
+    slug: 'porter-two-wheeler',
+    title: 'Grow small parcel deliveries within a city',
+    company: 'Porter',
+    type: 'strategy',
+    level: 'Core',
+    minutes: 25,
+    prompt: 'An intra-city logistics app wants more small business customers sending parcels by two-wheeler. Recommend a plan.',
+    context: ['Porter is an Indian intra-city logistics platform for booking two-wheelers and trucks to move goods.'],
+    clarify: ['Which businesses: shops, home bakers, D2C brands?', 'One-off or daily shippers?'],
+    approach: [
+      { step: 'Segments', detail: 'Daily shippers are worth more; find them through repeat behaviour.' },
+      { step: 'Needs', detail: 'Predictable price, pickup time, proof of delivery, cash on delivery collection.' },
+      { step: 'Plan', detail: 'Business account with saved addresses, bulk booking, weekly billing.' },
+      { step: 'Measure', detail: 'Weekly active business shippers and deliveries per shipper.' }
+    ],
+    strong: ['Focuses on repeat business shippers'],
+    traps: ['Broad discounts for everyone'],
+    followUps: ['Drivers prefer longer trips. How do you keep short trips served?']
   }
 ];
 

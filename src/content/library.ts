@@ -279,7 +279,142 @@ export const RESOURCES: Resource[] = [
     youtubeId: 'ASABxNenD_U',
     why: 'An argument for AI agents built for one industry. Good material for a market or strategy round.',
     tryThis: 'Pick one Indian industry and describe an agent that would do a full job in it.'
+  },
+  // Design and launch
+  {
+    id: 'yc-design-convert',
+    kind: 'video',
+    title: 'Design Tips to Convert More Customers',
+    source: 'Y Combinator Design Review',
+    url: yt('tJTxDqjO4vg'),
+    youtubeId: 'tJTxDqjO4vg',
+    why: 'Real product pages reviewed live, with concrete fixes for clarity and conversion. Good training for teardown and redesign questions.',
+    tryThis: 'Open a landing page you like and write three changes that would make its main action clearer.'
+  },
+  {
+    id: 'yc-first-impression',
+    kind: 'video',
+    title: 'Does Your Startup Website Pass The First Impression Test?',
+    source: 'Y Combinator Design Review',
+    url: yt('pqwOL6YfRIo'),
+    youtubeId: 'pqwOL6YfRIo',
+    why: 'Whether a visitor understands what a product does in a few seconds. The same test applies to any first screen you design.',
+    tryThis: 'Show a home screen to a friend for five seconds and ask what the product does.'
+  },
+  {
+    id: 'yc-stripe-design',
+    kind: 'video',
+    title: 'Stripe Head of Design Katie Dill Reviews Startup Websites',
+    source: 'Katie Dill and Aaron Epstein, Y Combinator',
+    url: yt('DY5Z-uZ6ZMc'),
+    youtubeId: 'DY5Z-uZ6ZMc',
+    why: 'A design leader explains what she notices first and why. Useful for learning to give specific design feedback.',
+    tryThis: 'Write feedback on one screen in the studio the way she does: what works, what confuses, one fix.'
+  },
+  {
+    id: 'yc-dot-plots',
+    kind: 'video',
+    title: 'Dot Plots: How to Actually See What Your Users Are Doing',
+    source: 'David Lieb, Y Combinator',
+    url: yt('e5-6rEwzxLs'),
+    youtubeId: 'e5-6rEwzxLs',
+    why: 'A simple way to look at individual user behaviour over time instead of averages. A strong idea to bring into a metrics interview.',
+    tryThis: 'Sketch a dot plot for ten users of an app you know and describe what pattern you would hope to see.'
+  },
+  {
+    id: 'yc-best-launch',
+    kind: 'video',
+    title: 'The Best Way To Launch Your Startup',
+    source: 'Kat Ma\u00f1alac, Y Combinator Startup School',
+    url: yt('u36A-YTxiOw'),
+    youtubeId: 'u36A-YTxiOw',
+    why: 'Launching is a repeated activity, not one event. Directly useful for go-to-market questions.',
+    tryThis: 'Write three small launches you could run for one feature over a month.'
+  },
+  {
+    id: 'yc-launch-again',
+    kind: 'video',
+    title: 'How to Launch (Again and Again)',
+    source: 'Kat Ma\u00f1alac, Y Combinator',
+    url: yt('3xU050kMbHM'),
+    youtubeId: '3xU050kMbHM',
+    why: 'The companion talk: keep finding reasons and channels to launch as the product improves.',
+    tryThis: 'Pick a feature you would ship and name the audience and channel for its launch.'
+  },
+  // More users, metrics, AI
+  {
+    id: 'yc-adora-product',
+    kind: 'video',
+    title: 'Building Product, Talking to Users, and Growing',
+    source: 'Adora Cheung, How to Start a Startup (2014)',
+    url: yt('1e4izfOsijE'),
+    youtubeId: '1e4izfOsijE',
+    why: 'A founder of a home services startup on learning from users by doing the work yourself. Close to many Indian marketplace cases.',
+    tryThis: 'Write how you would spend one day doing the job of your product\u2019s service partner.'
+  },
+  {
+    id: 'yc-groww',
+    kind: 'video',
+    title: 'Groww: If Your Customers Don\u2019t Love It or Hate It, You\u2019ve Already Lost',
+    source: 'Y Combinator',
+    url: yt('ObBAxL2dFzw'),
+    youtubeId: 'ObBAxL2dFzw',
+    why: 'A Y Combinator conversation with Groww, the Indian investing app. Useful context for any fintech product question in India.',
+    tryThis: 'Write the one thing a first-time investor should feel after their first week on an investing app.'
+  },
+  {
+    id: 'yc-real-pmf',
+    kind: 'video',
+    title: 'The Real Product Market Fit',
+    source: 'Michael Seibel, Y Combinator',
+    url: yt('FBOLk9s9Ci4'),
+    youtubeId: 'FBOLk9s9Ci4',
+    why: 'What product-market fit feels like in practice, beyond the survey. Pairs with the product-market fit concept page.',
+    tryThis: 'Name one product you think has fit in India and the evidence you would point to.'
+  },
+  {
+    id: 'yc-alex-growth',
+    kind: 'video',
+    title: 'Growth',
+    source: 'Alex Schultz, How to Start a Startup (2014)',
+    url: yt('vJqlG5ytLDs'),
+    youtubeId: 'vJqlG5ytLDs',
+    why: 'A growth leader on retention first, then the right growth channels. A classic for growth PM interviews.',
+    tryThis: 'Draw the retention curve you would want to see before spending on acquisition.'
+  },
+  {
+    id: 'yc-b2b-pricing',
+    kind: 'video',
+    title: 'How To Price For B2B',
+    source: 'Tom Blomfield, Y Combinator Startup School',
+    url: yt('4hjiRmgmHiU'),
+    youtubeId: '4hjiRmgmHiU',
+    why: 'Pricing software for businesses. Useful for B2B SaaS and pricing questions.',
+    tryThis: 'Price a help desk tool for a 10-person and a 500-person company.'
+  },
+  {
+    id: 'yc-ai-ideas',
+    kind: 'video',
+    title: 'How To Get AI Startup Ideas',
+    source: 'Y Combinator',
+    url: yt('TANaRNMbYgk'),
+    youtubeId: 'TANaRNMbYgk',
+    minutes: 43,
+    why: 'Where useful AI products come from: real, repeated work people already do. Good input for AI product sense rounds.',
+    tryThis: 'List three repetitive jobs at an Indian business that an AI agent could take over.'
+  },
+  {
+    id: 'yc-ai-questions',
+    kind: 'video',
+    title: 'Ask These Questions Before Starting An AI Startup',
+    source: 'Y Combinator',
+    url: yt('DJjZzzPANBY'),
+    youtubeId: 'DJjZzzPANBY',
+    minutes: 40,
+    why: 'Questions to test whether an AI idea is worth building. Works as a checklist for AI product interviews.',
+    tryThis: 'Run one AI lab project idea through these questions before building it.'
   }
+
 ];
 
 export const PATHS: Path[] = [
@@ -296,7 +431,7 @@ export const PATHS: Path[] = [
     title: 'Users and discovery',
     blurb: 'Talk to users, find the real problem, and ship the smallest thing that tests it.',
     outcome: 'You can plan user interviews and cut an idea to a first version.',
-    items: ['yc-talk-to-users', 'yc-user-interview', 'yc-products-users-love', 'pg-dont-scale', 'yc-plan-mvp'],
+    items: ['yc-talk-to-users', 'yc-user-interview', 'yc-products-users-love', 'yc-adora-product', 'pg-dont-scale', 'yc-plan-mvp'],
     practice: { label: 'Try a root cause case', href: '/cases?type=root-cause' }
   },
   {
@@ -304,7 +439,7 @@ export const PATHS: Path[] = [
     title: 'Metrics and growth',
     blurb: 'Pick the numbers that matter, read retention, and grow on top of it.',
     outcome: 'You can choose a north star, define activation and diagnose a drop.',
-    items: ['yc-measure-product', 'yc-consumer-metrics', 'yc-b2b-metrics', 'lenny-activation', 'firstround-pmf', 'yc-keep-users', 'yc-growth', 'yc-pricing'],
+    items: ['yc-measure-product', 'yc-consumer-metrics', 'yc-b2b-metrics', 'lenny-activation', 'firstround-pmf', 'yc-real-pmf', 'yc-keep-users', 'yc-growth', 'yc-alex-growth', 'yc-groww', 'yc-pricing', 'yc-b2b-pricing'],
     practice: { label: 'Try a metrics case', href: '/cases?type=metrics' }
   },
   {
@@ -312,8 +447,16 @@ export const PATHS: Path[] = [
     title: 'Building AI products',
     blurb: 'What changes when the product is a model: trust, checking, moats and speed.',
     outcome: 'You can scope an AI feature, name its failure modes and its moat.',
-    items: ['karpathy-software', 'ng-building-faster', 'yc-ai-moats', 'yc-ai-prompting', 'yc-vertical-agents'],
+    items: ['karpathy-software', 'ng-building-faster', 'yc-ai-ideas', 'yc-ai-questions', 'yc-ai-moats', 'yc-ai-prompting', 'yc-vertical-agents'],
     practice: { label: 'Try an AI product case', href: '/cases?type=ai' }
+  },
+  {
+    slug: 'design-launch',
+    title: 'Design and launch',
+    blurb: 'Judge a screen like a designer, see what users really do, and launch more than once.',
+    outcome: 'You can critique a design specifically and plan a launch.',
+    items: ['yc-first-impression', 'yc-design-convert', 'yc-stripe-design', 'yc-dot-plots', 'yc-best-launch', 'yc-launch-again'],
+    practice: { label: 'Redesign a screen in the studio', href: '/studio' }
   }
 ];
 

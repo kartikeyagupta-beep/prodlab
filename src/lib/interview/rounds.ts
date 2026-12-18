@@ -1,4 +1,5 @@
 import { CASES, type CaseType } from '@/content/cases';
+import { QUESTIONS } from '@/content/questions';
 
 /**
  * PM interview rounds. Each round has a rubric the scorer uses, questions drawn
@@ -172,7 +173,9 @@ export interface Question {
   company?: string;
 }
 
+/** Case prompts first, then the question bank (reported, then practice) for the same round. */
 export function questionsFor(round: RoundId): Question[] {
-  if (round === 'behavioural') return BEHAVIOURAL_QUESTIONS.map((text, i) => ({ id: `beh-${i}`, round, text }));
-  return CASES.filter((c) => c.type === round).map((c) => ({ id: c.slug, round, text: c.prompt, caseSlug: c.slug, company: c.company }));
+  const bank = QUESTIONS.filter((q) => q.type === round).map((q) => ({ id: q.id, round, text: q.text, company: q.company }));
+  if (round === 'behavioural') return [...BEHAVIOURAL_QUESTIONS.map((text, i) => ({ id: `beh-${i}`, round, text })), ...bank];
+  return [...CASES.filter((c) => c.type === round).map((c) => ({ id: c.slug, round, text: c.prompt, caseSlug: c.slug, company: c.company })), ...bank];
 }

@@ -260,3 +260,19 @@ export async function completeJSON<T>(system: string, messages: ChatMessage[], m
   }
   throw last;
 }
+
+/** One complete plain-text reply. */
+export async function completeText(system: string, messages: ChatMessage[], maxTokens = 1200, meter?: Meter): Promise<string> {
+  let last: unknown = new Error('No AI provider configured');
+  for (const p of live()) {
+    try {
+      const budget = p.id === 'anthropic' ? maxTokens : Math.max(maxTokens * 2, 2000);
+      const text = p.id === 'anthropic' ? await anthropicText(p, system, messages, budget, meter) : await compatText(p, system, messages, budget, meter);
+      if (text.trim()) return text.replace(/<think>[\s\S]*?<\/think>/g, '').trim();
+    } catch (err) {
+      bench(p, err);
+      last = err;
+    }
+  }
+  throw last;
+}

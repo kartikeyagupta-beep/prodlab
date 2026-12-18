@@ -122,20 +122,21 @@ export function InterviewMock() {
 }
 
 export function NextMock() {
+  const hrefs = ['/studio', '/studio', '/portfolio'];
   return (
     <div className="grid gap-4 sm:grid-cols-3">
       {[
-        { t: 'Studio', d: 'Redesign a real screen, write the spec, ship a working prototype.', art: <StudioArt /> },
-        { t: 'Test lab', d: 'Put your prototype in front of simulated users and read where they get stuck.', art: <TestArt /> },
-        { t: 'Portfolio', d: 'One page that shows the problem, your thinking, the prototype and the results.', art: <PortfolioArt /> }
+        { t: 'Studio', d: 'Sketch phone screens, link them into a prototype you can click through, write the brief.', art: <StudioArt /> },
+        { t: 'Review', d: 'Automatic flow and usability checks, plus simulated users who say where they would get stuck.', art: <TestArt /> },
+        { t: 'Portfolio', d: 'Your best prototypes and AI projects on one page, ready to save as PDF.', art: <PortfolioArt /> }
       ].map((x, i) => (
-        <div key={x.t} className={`card reveal reveal-d${i + 1} flex flex-col overflow-hidden`}>
+        <a key={x.t} href={hrefs[i]} className={`card reveal reveal-d${i + 1} flex flex-col overflow-hidden transition hover:-translate-y-1 hover:shadow-[0_24px_40px_-24px_rgba(20,22,26,.3)]`}>
           <div className="flex h-40 items-center justify-center bg-paper-sunk">{x.art}</div>
           <div className="p-5">
-            <p className="flex items-center gap-2 font-semibold">{x.t}<span className="chip !py-0.5 !text-[11px]">Coming next</span></p>
+            <p className="font-semibold">{x.t}</p>
             <p className="mt-2 text-[14px] leading-relaxed text-graphite-mute">{x.d}</p>
           </div>
-        </div>
+        </a>
       ))}
     </div>
   );
