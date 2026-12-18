@@ -1,5 +1,6 @@
 import { ArrowUpRight, BookOpen, GraduationCap, PlayCircle } from 'lucide-react';
 import type { Resource } from '@/content/library';
+import { DoneToggle } from '@/components/Progress';
 
 export function ResourceCard({ r, n }: { r: Resource; n?: number }) {
   const Icon = r.kind === 'video' ? PlayCircle : r.kind === 'lecture' ? GraduationCap : BookOpen;
@@ -22,9 +23,12 @@ export function ResourceCard({ r, n }: { r: Resource; n?: number }) {
         <p className="text-[14px] text-graphite-mute">{r.source}</p>
         <p className="mt-3 text-[15px] leading-relaxed text-graphite-soft">{r.why}</p>
         <p className="mt-3 rounded-xl bg-lab-wash px-3.5 py-2.5 text-[14px] text-graphite"><span className="font-semibold text-lab">Try this: </span>{r.tryThis}</p>
-        <a href={r.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1 text-[14px] font-semibold">
-          {r.youtubeId ? 'Watch on YouTube' : 'Read on the author\u2019s site'}<ArrowUpRight className="h-4 w-4" />
-        </a>
+        <div className="mt-4 flex flex-wrap items-center gap-4">
+          <a href={r.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[14px] font-semibold">
+            {r.youtubeId ? 'Watch on YouTube' : 'Read on the author\u2019s site'}<ArrowUpRight className="h-4 w-4" />
+          </a>
+          <DoneToggle kind="lessons" id={r.id} />
+        </div>
       </div>
     </article>
   );

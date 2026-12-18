@@ -1,7 +1,8 @@
 'use client';
 import { useEffect, useRef } from 'react';
 import { Plus, Printer, Trash2, CheckCircle2, AlertCircle } from 'lucide-react';
-import { useLocal, KEYS } from '@/lib/local';
+import { useSynced } from '@/lib/account';
+import { SaveStatus } from '@/components/SaveStatus';
 import { ROLES, checkBullet } from '@/content/roles';
 import { uid } from '@/lib/studio';
 import { cn } from '@/lib/utils';
@@ -28,7 +29,7 @@ const EMPTY: Cv = {
 const field = 'w-full rounded-lg border border-graphite-line bg-paper px-3 py-2 text-[14px] focus:border-graphite focus:outline-none';
 
 export function CvBuilder({ initialRole }: { initialRole?: string }) {
-  const [cv, setCv, ready] = useLocal<Cv>(KEYS.cv, { ...EMPTY, role: initialRole ?? 'apm' });
+  const [cv, setCv, ready, status] = useSynced<Cv>('cv', { ...EMPTY, role: initialRole ?? 'apm' });
   const applied = useRef(false);
   useEffect(() => {
     if (!ready || applied.current) return;
@@ -80,6 +81,7 @@ export function CvBuilder({ initialRole }: { initialRole?: string }) {
   return (
     <div className="grid gap-8 xl:grid-cols-[1fr_minmax(0,620px)]">
       <div className="no-print space-y-6">
+        <SaveStatus status={status} />
         <div className="card p-5">
           <p className="font-semibold">Target role</p>
           <select value={cv.role} onChange={(e) => setCv({ ...cv, role: e.target.value })} className={cn(field, 'mt-3')} aria-label="Target role">{ROLES.map((r) => <option key={r.slug} value={r.slug}>{r.title}</option>)}</select>

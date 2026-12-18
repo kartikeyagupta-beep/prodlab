@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, BarChart3 } from 'lucide-react';
 import { TEARDOWNS, teardownBySlug } from '@/content/teardowns';
 import { Phone, Face } from '@/components/teardowns/Phone';
 import { JsonLd } from '@/components/JsonLd';
+import { DoneToggle } from '@/components/Progress';
 import { pageMeta, breadcrumbLd } from '@/lib/seo';
 
 export function generateStaticParams() {
@@ -56,7 +57,8 @@ export default async function TeardownPage({ params }: { params: Promise<{ slug:
         <div className="reveal rounded-[28px] bg-graphite p-8 text-paper sm:p-12">
           <h2 className="h2">what to take away</h2>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2">{t.takeaways.map((x, i) => <li key={x} className="flex gap-3 text-[16px] leading-relaxed"><span className="font-mono text-lab-bright">{String(i + 1).padStart(2, '0')}</span>{x}</li>)}</ul>
-          <div className="mt-10 flex flex-wrap gap-3">
+          <div className="mt-8 [&_button]:border-paper/30 [&_button]:text-paper"><DoneToggle kind="teardowns" id={t.slug} label="Mark as read" /></div>
+          <div className="mt-6 flex flex-wrap gap-3">
             <Link href={t.practice.href} className="btn-lab">{t.practice.label}<ArrowRight className="h-4 w-4" /></Link>
             <Link href="/studio" className="btn border border-paper/30 text-paper hover:bg-paper/10">Redesign it in the studio</Link>
             <Link href={`/teardowns/${next.slug}`} className="btn border border-paper/30 text-paper hover:bg-paper/10">Next teardown</Link>

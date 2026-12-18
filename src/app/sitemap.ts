@@ -7,7 +7,7 @@ import { TEARDOWNS } from '@/content/teardowns';
 import { ROLES } from '@/content/roles';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const top = ['/', '/learn', '/concepts', '/teardowns', '/cases', '/questions', '/interview', '/studio', '/ai-lab', '/roles', '/cv', '/portfolio'];
+  const top = ['/privacy', '/', '/learn', '/concepts', '/teardowns', '/cases', '/questions', '/interview', '/studio', '/ai-lab', '/roles', '/cv', '/portfolio'];
   return [
     ...top.map((p) => ({ url: abs(p), priority: p === '/' ? 1 : 0.9 })),
     ...PATHS.map((p) => ({ url: abs(`/learn/${p.slug}`), priority: 0.8 })),

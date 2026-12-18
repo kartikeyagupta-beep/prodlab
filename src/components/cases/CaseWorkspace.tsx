@@ -1,8 +1,10 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { Eye, Lock, Mic } from 'lucide-react';
 import type { Case } from '@/content/cases';
+import { useSynced } from '@/lib/account';
+import { SaveStatus } from '@/components/SaveStatus';
 
 /**
  * Think first, then reveal. Notes stay in this browser only. Each part of the
@@ -10,23 +12,18 @@ import type { Case } from '@/content/cases';
  * seeing ours.
  */
 export function CaseWorkspace({ c }: { c: Case }) {
-  const key = `prodlab:notes:${c.slug}`;
-  const [notes, setNotes] = useState('');
+  const [all, setAll, , status] = useSynced<Record<string, string>>('notes', {});
+  const notes = all[c.slug] ?? '';
   const [shown, setShown] = useState(0);
   const [showClarify, setShowClarify] = useState(false);
   const [showGood, setShowGood] = useState(false);
-  useEffect(() => {
-    try { setNotes(localStorage.getItem(key) ?? ''); } catch { /* storage blocked */ }
-  }, [key]);
-  const save = (v: string) => {
-    setNotes(v);
-    try { localStorage.setItem(key, v); } catch { /* storage blocked */ }
-  };
+  const save = (v: string) => setAll((prev) => ({ ...prev, [c.slug]: v }));
   return (
     <div className="space-y-6">
       <div className="card p-6">
         <label htmlFor="notes" className="font-semibold">Your answer</label>
-        <p className="mt-1 text-[14px] text-graphite-mute">Write your structure before opening anything below. Saved in this browser only.</p>
+        <p className="mt-1 text-[14px] text-graphite-mute">Write your structure before opening anything below.</p>
+        <div className="mt-2"><SaveStatus status={status} /></div>
         <textarea id="notes" value={notes} onChange={(e) => save(e.target.value)} rows={8} placeholder="Goal, user, problems, ideas, choice, metric..." className="mt-4 w-full resize-y rounded-2xl border border-graphite-line bg-paper p-4 text-[15px] leading-relaxed outline-none focus:border-graphite" />
         <p className="mt-2 text-right font-mono text-[12px] text-graphite-mute">{notes.trim() ? notes.trim().split(/\s+/).length : 0} words</p>
       </div>

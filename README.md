@@ -14,6 +14,15 @@ With no keys at all the site still works: library and cases are static, and the 
 
 Every page is `noindex` until `NEXT_PUBLIC_CANONICAL_URL` is set to the confirmed domain.
 
+## Google sign-in
+
+1. Google Cloud Console > APIs and Services > Credentials > Create OAuth client ID (Web application).
+2. Authorised JavaScript origin: `https://<your domain>`. Authorised redirect URI: `https://<your domain>/api/auth/callback/google`.
+3. OAuth consent screen: app name Prodlab, support email, privacy notice URL `https://<your domain>/privacy`. Scopes: openid, email, profile only.
+4. Set `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`, `AUTH_SECRET` and `MONGODB_URI` in Vercel. Sign-in switches on when all are present.
+
+Signed-in users get their studio, AI lab, CV, notes, progress and interview history saved to MongoDB and synced across devices (newest copy wins), a dashboard, account settings with export and delete, and an optional public portfolio at `/p/<handle>` (noindex).
+
 ## Content rules
 
 - Library links are checked before they go in; summaries are our own words. YouTube IDs must be in `tests/verified-youtube-ids.json`.

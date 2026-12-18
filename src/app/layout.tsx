@@ -7,6 +7,7 @@ import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { RevealOnScroll } from '@/components/Reveal';
 import { JsonLd } from '@/components/JsonLd';
+import { AccountProvider } from '@/lib/account';
 import { SITE_NAME, SITE_TAGLINE, SITE_URL, organizationLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
@@ -22,9 +23,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-IN">
       <body>
-        <SiteHeader />
-        <main id="main">{children}</main>
-        <SiteFooter />
+        <AccountProvider>
+          <SiteHeader />
+          <main id="main">{children}</main>
+          <SiteFooter />
+        </AccountProvider>
         <RevealOnScroll />
         <JsonLd data={organizationLd()} />
       </body>

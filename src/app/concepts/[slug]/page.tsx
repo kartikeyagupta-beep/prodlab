@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { CONCEPTS, conceptBySlug } from '@/content/concepts';
 import { ConceptTool, Quiz } from '@/components/concepts/ConceptTools';
 import { JsonLd } from '@/components/JsonLd';
+import { DoneToggle } from '@/components/Progress';
 import { pageMeta, breadcrumbLd } from '@/lib/seo';
 
 export function generateStaticParams() {
@@ -29,7 +30,8 @@ export default async function ConceptPage({ params }: { params: Promise<{ slug: 
           <p className="reveal reveal-d2 mt-5 text-[19px] leading-relaxed">{c.oneLine}</p>
           <div className="reveal reveal-d2 mt-6 space-y-4 text-[16px] leading-relaxed text-graphite-soft">{c.body.map((p) => <p key={p}>{p}</p>)}</div>
           <div className="reveal mt-6 rounded-2xl bg-signal-wash p-5"><p className="text-[13px] font-semibold text-signal">In interviews</p><p className="mt-1.5 text-[15px] leading-relaxed">{c.inInterviews}</p></div>
-          <div className="mt-8 flex flex-wrap gap-2">{c.related.map((r) => <Link key={r.href + r.label} href={r.href} className="chip !px-4 !py-2 hover:border-graphite">{r.label}</Link>)}</div>
+          <div className="mt-6"><DoneToggle kind="concepts" id={c.slug} label="Mark as learned" /></div>
+          <div className="mt-6 flex flex-wrap gap-2">{c.related.map((r) => <Link key={r.href + r.label} href={r.href} className="chip !px-4 !py-2 hover:border-graphite">{r.label}</Link>)}</div>
         </div>
         <div className="space-y-6 lg:sticky lg:top-24 lg:self-start">
           <div className="card p-5 sm:p-6"><p className="eyebrow mb-4">Try it</p><ConceptTool id={c.tool} /></div>

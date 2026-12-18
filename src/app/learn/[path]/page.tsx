@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { PATHS, pathBySlug, resourceById } from '@/content/library';
 import { ResourceCard } from '@/components/learn/ResourceCard';
 import { PageHead } from '@/components/PageHead';
+import { PathProgress } from '@/components/Progress';
 import { JsonLd } from '@/components/JsonLd';
 import { pageMeta, breadcrumbLd } from '@/lib/seo';
 
@@ -27,6 +28,7 @@ export default async function PathPage({ params }: { params: Promise<{ path: str
       <div className="wrap pt-8"><Link href="/learn" className="inline-flex items-center gap-1.5 text-[14px] text-graphite-mute hover:text-graphite"><ArrowLeft className="h-4 w-4" />All paths</Link></div>
       <PageHead eyebrow={`Path ${idx + 1} of ${PATHS.length}`} title={p.title} body={p.blurb}>
         <p className="reveal reveal-d3 mt-5 inline-flex rounded-full bg-lab-wash px-4 py-2 text-[14px] text-lab">By the end: {p.outcome}</p>
+        <PathProgress ids={p.items} />
       </PageHead>
       <section className="wrap space-y-5 pb-12">
         {p.items.map((id, i) => <ResourceCard key={id} r={resourceById(id)!} n={i + 1} />)}

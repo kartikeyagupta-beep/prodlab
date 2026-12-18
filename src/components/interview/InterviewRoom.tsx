@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ArrowRight, Mic, MicOff, RotateCcw, Send, Shuffle, Volume2, VolumeX } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { Report } from '@/lib/interview/score';
+import { useAccount } from '@/lib/account';
 
 export interface RoomRound { id: string; label: string; intro: string; minutes: number; questions: { id: string; text: string; company?: string }[] }
 type Msg = { role: 'user' | 'assistant'; content: string };
@@ -36,6 +37,8 @@ export function InterviewRoom({ rounds, initialRound, initialQuestion }: { round
   const [mode, setMode] = useState<'ai' | 'script' | null>(null);
   const [report, setReport] = useState<Report | null>(null);
   const [error, setError] = useState('');
+  const [saved, setSaved] = useState<'no' | 'yes' | 'failed'>('no');
+  const { user, signInAvailable } = useAccount();
   const recRef = useRef<Rec | null>(null);
   const baseRef = useRef('');
   const endRef = useRef<HTMLDivElement>(null);
@@ -147,6 +150,12 @@ export function InterviewRoom({ rounds, initialRound, initialQuestion }: { round
       if (!res.ok) throw new Error(body.error || 'Scoring failed.');
       setReport(body);
       setStage('report');
+      setSaved('no');
+      if (user) {
+        fetch('/api/me/interviews', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ round: round.id, question: question.text, overall: body.overall, dimensions: body.dimensions.map((d: { label: string; score: number }) => ({ label: d.label, score: d.score })), source: body.source }) })
+          .then((r) => setSaved(r.ok ? 'yes' : 'failed'))
+          .catch(() => setSaved('failed'));
+      }
     } catch (e) {
       setError((e as Error).message);
       setStage('room');
@@ -191,7 +200,7 @@ export function InterviewRoom({ rounds, initialRound, initialQuestion }: { round
             <input type="checkbox" checked={speak} onChange={(e) => setSpeak(e.target.checked)} className="h-5 w-5 accent-[#127A55]" />
           </label>
           <button onClick={start} className="btn-primary mt-auto w-full py-3.5 text-base">Start the interview<ArrowRight className="h-4 w-4" /></button>
-          <p className="mt-3 text-center text-[12px] text-graphite-mute">About {round.minutes} minutes. Nothing is saved unless you sign in.</p>
+          <p className="mt-3 text-center text-[12px] text-graphite-mute">About {round.minutes} minutes. {user ? 'Your score is saved to your history.' : 'Sign in to keep a history of your scores.'}</p>
         </div>
       </div>
     );
@@ -210,7 +219,8 @@ export function InterviewRoom({ rounds, initialRound, initialQuestion }: { round
             </svg>
             <span className="absolute inset-0 flex flex-col items-center justify-center"><span className="text-5xl font-semibold tracking-tight">{report.overall}</span><span className="text-[13px] text-graphite-mute">out of 100</span></span>
           </div>
-          <p className="mt-6 text-[14px] text-graphite-mute">{words} words across {answers} answer{answers === 1 ? '' : 's'}</p>
+          <p className="mt-3 text-[13px] text-graphite-mute">{user ? (saved === 'yes' ? <Link href="/dashboard" className="underline">Saved to your history</Link> : saved === 'failed' ? 'Could not save to your history.' : 'Saving to your history...') : signInAvailable ? <Link href="/signin?callbackUrl=/interview" className="underline">Sign in to track your scores over time</Link> : null}</p>
+          <p className="mt-3 text-[14px] text-graphite-mute">{words} words across {answers} answer{answers === 1 ? '' : 's'}</p>
           {report.source === 'checklist' && (
             <p className="mt-4 rounded-2xl bg-caution-wash p-3 text-left text-[13px] leading-relaxed text-graphite">This is a coverage checklist, not a judgement of quality: it checks whether you touched each skill. Scores cap at 3 of 4. AI scoring switches on when the site has an AI key.</p>
           )}

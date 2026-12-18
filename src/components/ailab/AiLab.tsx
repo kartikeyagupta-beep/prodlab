@@ -1,7 +1,8 @@
 'use client';
 import { useState } from 'react';
 import { ArrowLeft, Briefcase, Check, Download, Play, Plus, Trash2, X } from 'lucide-react';
-import { useLocal, KEYS } from '@/lib/local';
+import { useSynced } from '@/lib/account';
+import { SaveStatus } from '@/components/SaveStatus';
 import { uid } from '@/lib/studio';
 import { AI_PROJECTS, gradeOutput, monthlyCost, type TestCase } from '@/content/ai-projects';
 import { cn } from '@/lib/utils';
@@ -24,7 +25,7 @@ export interface LabProject {
 const DEFAULT_COST = { callsPerDay: 5000, inTokens: 600, outTokens: 200, inPrice: 0.25, outPrice: 1.25, usdInr: 93 };
 
 export function AiLab({ aiOn }: { aiOn: boolean }) {
-  const [items, setItems, ready] = useLocal<LabProject[]>(KEYS.aiLab, []);
+  const [items, setItems, ready, status] = useSynced<LabProject[]>('aiLab', []);
   const [openId, setOpenId] = useState<string | null>(null);
   const open = items.find((x) => x.id === openId);
   const save = (p: LabProject) => setItems((xs) => xs.map((x) => (x.id === p.id ? { ...p, updated: Date.now() } : x)));
@@ -36,10 +37,11 @@ export function AiLab({ aiOn }: { aiOn: boolean }) {
     setOpenId(p.id);
   };
 
-  if (open) return <Workspace p={open} onChange={save} onClose={() => setOpenId(null)} aiOn={aiOn} />;
+  if (open) return <><div className="mb-3"><SaveStatus status={status} /></div><Workspace p={open} onChange={save} onClose={() => setOpenId(null)} aiOn={aiOn} /></>;
 
   return (
     <div>
+      <div className="mb-5"><SaveStatus status={status} /></div>
       <h2 className="text-xl font-semibold">Pick a project</h2>
       <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {AI_PROJECTS.map((b) => (

@@ -18,6 +18,7 @@ export function SiteFooter() {
         ))}
       </div>
       <div className="wrap border-t border-graphite-line py-6 text-[13px] leading-relaxed text-graphite-mute">
+        <p className="mb-2"><Link href="/privacy" className="underline">Privacy notice</Link></p>
         <p>Prodlab is independent and is not affiliated with, or endorsed by, any company named in its cases, questions, teardowns or library. Company names are used only to describe practice material. Cases use public information; any number marked illustrative is made up for practice. Reported questions link to the public post they came from. Teardown screens are our own drawings, not screenshots. Videos play in YouTube&rsquo;s own player and essays open on their authors&rsquo; sites.</p>
         <p className="mt-2">&copy; {new Date().getFullYear()} Prodlab</p>
       </div>

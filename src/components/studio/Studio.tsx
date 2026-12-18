@@ -2,12 +2,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, Copy, Download, Eye, FilePlus2, Layers, Link2, Plus, Sparkles, Trash2, Upload, X, CheckCircle2, AlertTriangle, Briefcase } from 'lucide-react';
-import { useLocal, KEYS } from '@/lib/local';
+import { useSynced } from '@/lib/account';
+import { SaveStatus } from '@/components/SaveStatus';
 import { FRAME, GRID, PALETTE, snap, uid, newEl, blankProject, starterProject, reviewProject, describeProject, type El, type ElType, type Project, type Screen } from '@/lib/studio';
 import { cn } from '@/lib/utils';
 
 export function Studio({ briefFromCase }: { briefFromCase?: { name: string; problem: string } }) {
-  const [projects, setProjects, ready] = useLocal<Project[]>(KEYS.studio, []);
+  const [projects, setProjects, ready, status] = useSynced<Project[]>('studio', []);
   const [openId, setOpenId] = useState<string | null>(null);
   const handled = useRef(false);
 
@@ -22,7 +23,7 @@ export function Studio({ briefFromCase }: { briefFromCase?: { name: string; prob
   const open = projects.find((p) => p.id === openId);
   const save = (p: Project) => setProjects((ps) => ps.map((x) => (x.id === p.id ? { ...p, updated: Date.now() } : x)));
 
-  if (open) return <Editor project={open} onChange={save} onClose={() => setOpenId(null)} />;
+  if (open) return <><div className="mb-3"><SaveStatus status={status} /></div><Editor project={open} onChange={save} onClose={() => setOpenId(null)} /></>;
 
   const create = (p: Project) => { setProjects((ps) => [p, ...ps]); setOpenId(p.id); };
   const importFile = (file: File) => file.text().then((t) => {
@@ -35,6 +36,7 @@ export function Studio({ briefFromCase }: { briefFromCase?: { name: string; prob
 
   return (
     <div>
+      <div className="mb-5"><SaveStatus status={status} /></div>
       <div className="grid gap-4 sm:grid-cols-3">
         <button onClick={() => create(blankProject())} className="card flex flex-col items-start p-6 text-left transition hover:-translate-y-0.5 hover:border-graphite"><FilePlus2 className="h-6 w-6 text-lab" /><span className="mt-4 font-semibold">Blank project</span><span className="mt-1 text-[14px] text-graphite-mute">Start from one empty screen.</span></button>
         <button onClick={() => create(starterProject())} className="card flex flex-col items-start p-6 text-left transition hover:-translate-y-0.5 hover:border-graphite"><Layers className="h-6 w-6 text-signal" /><span className="mt-4 font-semibold">Example flow</span><span className="mt-1 text-[14px] text-graphite-mute">Three linked screens to see how it works.</span></button>
@@ -42,7 +44,7 @@ export function Studio({ briefFromCase }: { briefFromCase?: { name: string; prob
       </div>
       <h2 className="mt-12 text-xl font-semibold">Your projects</h2>
       {!ready ? <p className="mt-3 text-graphite-mute">Loading...</p> : projects.length === 0 ? (
-        <p className="mt-3 text-graphite-mute">None yet. Projects are saved in this browser; export them to keep a copy.</p>
+        <p className="mt-3 text-graphite-mute">None yet. Start one above.</p>
       ) : (
         <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((p) => {
